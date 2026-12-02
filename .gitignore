@@ -1,0 +1,25 @@
+# Build output
+out/
+**/out/
+*.class
+build/
+**/build/
+
+# NetBeans
+nbproject/private/
+**/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+
+# IntelliJ IDEA
+.idea/
+**/.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
