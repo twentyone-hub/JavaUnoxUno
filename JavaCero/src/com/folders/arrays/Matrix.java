@@ -1,7 +1,7 @@
 package com.folders.arrays;
 
 public class Matrix {
-    public static void main() {
+    public static void main(String[] args) {
 
         
 

@@ -4,6 +4,8 @@ out/
 *.class
 build/
 **/build/
+target/
+**/target/
 
 # NetBeans
 nbproject/private/

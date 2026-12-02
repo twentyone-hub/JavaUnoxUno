@@ -1,7 +1,7 @@
 package com.folders.controlflow;
 
 public class CiclosYCuadros {
-    public static void main() {
+    public static void main(String[] args) {
         /*
         * Construye un programa que imprima una cuadrícula de 4 filas y 5 columnas.
         *

@@ -3,7 +3,7 @@ package com.folders.exceptions;
 import java.util.Scanner;
 
 public class Catches {
-    public static void main() {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Ingrese una nota: ");

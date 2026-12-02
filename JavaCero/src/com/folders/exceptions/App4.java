@@ -2,7 +2,7 @@ package com.folders.exceptions;
 
 
 public class App4 {
-    public static void main() {
+    public static void main(String[] args) {
 
         try {
 

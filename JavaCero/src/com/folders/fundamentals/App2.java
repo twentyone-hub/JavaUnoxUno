@@ -3,7 +3,7 @@ package com.folders.fundamentals;
 import java.util.Scanner;
 
 public class App2 {
-    public static void main() {
+    public static void main(String[] args) {
         String nombre;
         double nota1;
         double nota2;

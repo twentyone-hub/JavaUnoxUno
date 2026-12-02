@@ -1,7 +1,7 @@
 package com.folders.controlflow;
 
 public class Ciclos {
-    public static void main() {
+    public static void main(String[] args) {
         int cantidadPares = 0;
 
         System.out.println("=====================");

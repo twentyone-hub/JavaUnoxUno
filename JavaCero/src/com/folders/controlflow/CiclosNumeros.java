@@ -1,7 +1,7 @@
 package com.folders.controlflow;
 
 public class CiclosNumeros {
-    public static void main() {
+    public static void main(String[] args) {
         /*
         * Construye una pirámide de números:
         *

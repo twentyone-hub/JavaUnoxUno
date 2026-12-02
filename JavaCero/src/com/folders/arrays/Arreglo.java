@@ -1,7 +1,7 @@
 package com.folders.arrays;
 
 public class Arreglo {
-    public static void main() {
+    public static void main(String[] args) {
         int array[] = new int[5];
 
         array[0] = 12;
