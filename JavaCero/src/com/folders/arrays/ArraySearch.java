@@ -37,7 +37,6 @@ public class ArraySearch {
         Scanner sc = new Scanner(System.in);
         int size;
         int[] array;
-        int i;
         int objetivo = 0;
         boolean encontrado = false;
         int indice = 0;
@@ -50,8 +49,8 @@ public class ArraySearch {
             //posible error por algun valor mal puesto por el usuario
             try {
                 size = sc.nextInt(); //esta es la variable a la que se le asigna el valor dado por el usuario
-                if(size<0){ // esto para validar si es un numero positivo
-                    System.out.println("No se aceptan numeros negativos");   
+                if(size<=0){ // esto para validar que el tamaño del array sea mayor a cero
+                    System.out.println("El tamaño debe ser mayor a cero");   
                     System.out.println(""); //no puse break para q siga y reinicie la accion
                 } else { // en caso de q el valor no sea negativo ni se capture un error, se ejecuta este bloque
                     array = new int [size]; //se crea un arreglo del tamaño dado por el usuario
@@ -63,20 +62,19 @@ public class ArraySearch {
                 sc.next(); //esto nos permite limpiar y reusar el objeto Scanner q creamos
             }
         }
+        System.out.println("");
         
-        for (i = 0; i < array.length; i++) { //Primeri "for", todos serán de tamaño array.lenght porque queremos recorrer todo el arreglo
+        // ingresa cada valor del arreglo
+        for (int i = 0; i < array.length; i++) { //Primeri "for", todos serán de tamaño array.lenght porque queremos recorrer todo el arreglo
             //este for es para ingresar cada valor correspondiente a cada posicion del arreglo
             while(true){ //un ciclo infinito, para hacer que el usuario digite una y otra vez hasta que ponga el tipo de valor correcto
-                System.out.print("Ingresa el numero de la posición " + i + ": "); // un mensaje que pide al usuario el valor de cada posicion, cambiando con una variable incremental
+                System.out.print("Ingresa el numero de la posición [" + i + "] : "); // un mensaje que pide al usuario el valor de cada posicion, cambiando con una variable incremental
                 try {
-                    int numeroXposicion = sc.nextInt(); //asignamos el valor que nos dio el usuario a una variable para poder manejarla mejor
-                    if(numeroXposicion < 0){ //validamos que sea negativo, si es así se imprime el mensaje de este bloque y se reinicia el ciclo con el mismo valor "i"
-                        System.out.println(">>Solo aceptamos positivos<<");
-                        System.out.println("");
-                    } else { // si no es negativo y no se captura la excepcion se asigna el valor dado por el usuario en posicion "i" del arreglo.
-                        array[i] = numeroXposicion;
-                        break; // y se rompe el ciclo para que siga iterando por el arreglo
-                    }
+                    int numeroXposicion = sc.nextInt();
+
+                    array[i] = numeroXposicion;
+
+                    break;
                 } catch (InputMismatchException e) {
                     System.out.println(">>Solo se aceptan Enteros<<");
                     System.out.println("");
@@ -84,7 +82,7 @@ public class ArraySearch {
                 }
             }
         }
-        
+        System.out.println("");
         
 //        System.out.print("tu arreglo queda: { ");
 //        
@@ -96,23 +94,20 @@ public class ArraySearch {
         
         
          
-        
+        //digitar el objetivo
         while(true){ //ciclo infinito para que se cumpla este bloque hasta que llegue un break
             try {
-                System.out.print("¿Que numero deseas buscar?: ");
+                System.out.print("\n¿Que numero deseas buscar?: ");
                 objetivo = sc.nextInt(); // numero q queremos encontrar
-                if(objetivo<0){
-                    System.out.println(">>No se aceptan numeros negativos<<");
-                } else {
-                    break; // se rompe el ciclo
-                }
+                break; // rompemos el ciclo
             } catch (InputMismatchException e) {
                 System.out.println("Solo se aceptan numeros");
                 sc.next();
             }
         }
 
-        for (int j = 0; j < array.length; j++) { // ciclo para recorrer el arreglo
+        //busqueda del numero
+        for (int j = 0; j < array.length; j++) { // ciclo para recorrer el arreglo y buscar el numero objetivo
                 if(objetivo == array[j]){ // si la variable objetivo es igual al valor actual de iteracion "j" se le asigna "true" a "encontrado"
                     encontrado = true;
                     indice = j; // indice es una variable q puse para saber en qué momento de j se encontró el objetivo
@@ -121,7 +116,7 @@ public class ArraySearch {
         }
         
         //Muestra de resultados
-        System.out.println("========================================");
+        System.out.println("\n========================================");
         if(encontrado){
             System.out.println("Numero encontrado.");
             System.out.println("Indice: " + indice); //indice que capturamos previamente
@@ -130,5 +125,6 @@ public class ArraySearch {
         }
         System.out.println("========================================");
         
+        sc.close();
     }
 }
