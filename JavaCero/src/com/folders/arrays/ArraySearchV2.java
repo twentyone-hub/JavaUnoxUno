@@ -1,4 +1,3 @@
-
 package com.folders.arrays;
 
 import java.util.InputMismatchException;
@@ -24,9 +23,9 @@ Restricciones:
 - No utilices métodos propios.
 - No utilices Arrays.
 
-*/
-
+ */
 public class ArraySearchV2 {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int size;
@@ -36,21 +35,21 @@ public class ArraySearchV2 {
         int indice = 0;
         int counter = 0;
         //En esta parte iba declarando las variables mientras iba haciendo el código
-        
-        while(true){
+
+        while (true) {
             System.out.print("¿Cuantos numeros deseas almacenar? ");
 
             //hice un try-catch para poder capturar algún
             //posible error por algun valor mal puesto por el usuario
             try {
                 size = sc.nextInt(); //esta es la variable a la que se le asigna el valor dado por el usuario
-                if(size<=0){ // esto para validar que el tamaño del array sea mayor a cero
-                    System.out.println("El tamaño debe ser mayor a cero");   
+                if (size <= 0) { // esto para validar que el tamaño del array sea mayor a cero
+                    System.out.println("El tamaño debe ser mayor a cero");
                     System.out.println(""); //no puse break para q siga y reinicie la accion
                 } else { // en caso de q el valor no sea negativo ni se capture un error, se ejecuta este bloque
-                    array = new int [size]; //se crea un arreglo del tamaño dado por el usuario
+                    array = new int[size]; //se crea un arreglo del tamaño dado por el usuario
                     break; // el break nos permite salir del bucle infinito
-                }     
+                }
             } catch (InputMismatchException e) { //acá atrapamos la excepción
                 System.out.println("Solo puedes ingresar numeros enteros"); // un mensaje para indicarle al usuario lo q debe ingresar
                 System.out.println(""); //acá un salto de linea
@@ -58,11 +57,11 @@ public class ArraySearchV2 {
             }
         }
         System.out.println("");
-        
+
         // ingresa cada valor del arreglo
         for (int i = 0; i < array.length; i++) { //Primeri "for", todos serán de tamaño array.lenght porque queremos recorrer todo el arreglo
             //este for es para ingresar cada valor correspondiente a cada posicion del arreglo
-            while(true){ //un ciclo infinito, para hacer que el usuario digite una y otra vez hasta que ponga el tipo de valor correcto
+            while (true) { //un ciclo infinito, para hacer que el usuario digite una y otra vez hasta que ponga el tipo de valor correcto
                 System.out.print("Ingresa el numero de la posición [" + i + "] : "); // un mensaje que pide al usuario el valor de cada posicion, cambiando con una variable incremental
                 try {
                     int numeroXposicion = sc.nextInt();
@@ -78,7 +77,7 @@ public class ArraySearchV2 {
             }
         }
         System.out.println("");
-        
+
 //        System.out.print("tu arreglo queda: { ");
 //        
 //        for (int j = 0; j < array.length; j++) {
@@ -86,11 +85,8 @@ public class ArraySearchV2 {
 //        }
 //        
 //        System.out.println("}");
-        
-        
-         
         //digitar el objetivo
-        while(true){ //ciclo infinito para que se cumpla este bloque hasta que llegue un break
+        while (true) { //ciclo infinito para que se cumpla este bloque hasta que llegue un break
             try {
                 System.out.print("\n¿Que numero deseas buscar?: ");
                 objetivo = sc.nextInt(); // numero q queremos encontrar
@@ -102,25 +98,28 @@ public class ArraySearchV2 {
         }
 
         //busqueda del numero
-        for (int j = 0; j < array.length; j++) { // ciclo para recorrer el arreglo y buscar el numero objetivo
-                if(objetivo == array[j]){
+        for (int j = 0; j < array.length; j++) {
+
+            if (objetivo == array[j]) {
+
+                if (!encontrado) {
+                    System.out.println("Numero encontrado.");
                     encontrado = true;
-                } 
-        }
-        
-        
-        if(encontrado){
-            System.out.println("Numero encontrado.");
-            for (int i = 0; i <array.length; i++) {
-                if(objetivo == array[i]){
-                    System.out.println("Posicion: " + i);              
                 }
-            } 
+
+                counter++;
+
+                System.out.println("Posicion: " + j);
+            }
+        }
+
+        if (encontrado) {
+            System.out.println("Total de coincidencias: " + counter);
         } else {
             System.out.println("Este numero no se encuentra en el arreglo.");
         }
 
         sc.close();
     }
-    
+
 }
